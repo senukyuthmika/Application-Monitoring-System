@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'rootless-docker'
+    }
 
     options {
         timestamps()
@@ -26,7 +28,7 @@ pipeline {
         )
         booleanParam(
             name: 'DEPLOY_STACK',
-            defaultValue: true,
+            defaultValue: false,
             description: 'Deploy the full Docker Compose stack on main/master or single-branch pipelines'
         )
     }
