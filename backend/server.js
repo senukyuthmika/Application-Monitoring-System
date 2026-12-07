@@ -26,6 +26,13 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/monitoring", monitoringRoutes);
 app.use("/api/users", userRoutes);
 
+app.get('/', (req, res) => {
+  res.json({
+    message: "Application Monitoring System backend is running",
+    status: "ACTIVE"
+  });
+});
+
 // Test API Route
 app.get('/api/status', (req, res) => {
   res.json({

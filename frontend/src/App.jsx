@@ -1,8 +1,27 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Routes, Route, NavLink, Outlet, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, NavLink, Outlet, Navigate, useNavigate, Link } from 'react-router-dom';
 import { Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler } from 'chart.js';
-import { Activity, Bell, CheckCircle2, FileText, LayoutDashboard, LogOut, PlayCircle, Plus, Server, ShieldAlert, Trash2, Users } from 'lucide-react';
+import {
+  Activity,
+  AlertCircle,
+  Bell,
+  CheckCircle2,
+  FileText,
+  LayoutDashboard,
+  Lock,
+  LogIn,
+  LogOut,
+  Mail,
+  PlayCircle,
+  Plus,
+  Server,
+  ShieldAlert,
+  Trash2,
+  User,
+  UserPlus,
+  Users
+} from 'lucide-react';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Filler);
 
@@ -113,36 +132,74 @@ const useApiData = (path, fallback) => {
   return { data, setData, loading, error, reload: load };
 };
 
-const Layout = () => (
-  <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-    <aside className="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:border-b-0 lg:border-r">
-      <div className="flex h-full flex-col gap-6 p-5">
-        <div className="flex items-center gap-3 text-slate-900">
-          <div className="grid size-10 place-items-center rounded-lg bg-blue-600 text-white">
-            <Activity size={22} />
+const Layout = () => {
+  const user = getUser();
+  const logged = isLoggedIn();
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
+      <aside className="border-b border-slate-200 bg-white lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:border-b-0 lg:border-r">
+        <div className="flex h-full flex-col gap-6 p-5">
+          <div className="flex items-center gap-3 text-slate-900">
+            <div className="grid size-10 place-items-center rounded-lg bg-blue-600 text-white shadow-sm">
+              <Activity size={22} />
+            </div>
+            <div>
+              <h1 className="text-lg font-bold">AppMonitor</h1>
+              <p className="text-xs text-slate-500">Monitoring Console</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-lg font-bold">AppMonitor</h1>
-            <p className="text-xs text-slate-500">Monitoring Console</p>
+
+          {logged && user && (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Logged in</span>
+                <span
+                  className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                    user.role === 'ADMIN'
+                      ? 'bg-purple-100 text-purple-700'
+                      : 'bg-blue-100 text-blue-700'
+                  }`}
+                >
+                  {user.role}
+                </span>
+              </div>
+              <p className="mt-1 truncate text-sm font-semibold text-slate-900">{user.name || 'User'}</p>
+              <p className="truncate text-xs text-slate-500">{user.email}</p>
+            </div>
+          )}
+
+          <nav className="grid gap-1 sm:grid-cols-4 lg:grid-cols-1">
+            <SidebarLink to="/" icon={<LayoutDashboard size={18} />} label="Dashboard" />
+            <SidebarLink to="/applications" icon={<Server size={18} />} label="Applications" />
+            {isAdmin() && <SidebarLink to="/users" icon={<Users size={18} />} label="Users" />}
+            <SidebarLink to="/alerts" icon={<Bell size={18} />} label="Alerts" />
+            <SidebarLink to="/reports" icon={<FileText size={18} />} label="Reports" />
+          </nav>
+
+          <div className="mt-auto space-y-1">
+            {logged ? (
+              <SidebarLink
+                to="/login"
+                icon={<LogOut size={18} />}
+                label="Logout"
+                onClick={logout}
+              />
+            ) : (
+              <>
+                <SidebarLink to="/login" icon={<LogIn size={18} />} label="Sign in" />
+                <SidebarLink to="/register" icon={<UserPlus size={18} />} label="Register" />
+              </>
+            )}
           </div>
         </div>
-        <nav className="grid gap-1 sm:grid-cols-4 lg:grid-cols-1">
-          <SidebarLink to="/" icon={<LayoutDashboard size={18} />} label="Dashboard" />
-          <SidebarLink to="/applications" icon={<Server size={18} />} label="Applications" />
-          {isAdmin() && <SidebarLink to="/users" icon={<Users size={18} />} label="Users" />}
-          <SidebarLink to="/alerts" icon={<Bell size={18} />} label="Alerts" />
-          <SidebarLink to="/reports" icon={<FileText size={18} />} label="Reports" />
-        </nav>
-        <div className="mt-auto">
-          <SidebarLink to="/login" icon={<LogOut size={18} />} label={isLoggedIn() ? 'Logout' : 'Login'} onClick={logout} />
-        </div>
-      </div>
-    </aside>
-    <main className="flex-1 p-5 lg:p-8">
-      <Outlet />
-    </main>
-  </div>
-);
+      </aside>
+      <main className="flex-1 p-5 lg:p-8">
+        <Outlet />
+      </main>
+    </div>
+  );
+};
 
 const SidebarLink = ({ to, icon, label, onClick }) => (
   <NavLink

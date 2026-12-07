@@ -14,8 +14,18 @@ CREATE TABLE users (
 );
 
 
+-- 2. System Logs Table
+CREATE TABLE system_logs (
+    log_id SERIAL PRIMARY KEY,
+    event_type VARCHAR(50) NOT NULL,
+    message TEXT NOT NULL,
+    metadata JSONB DEFAULT '{}'::jsonb,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
--- 2. Applications Table
+
+
+-- 3. Applications Table
 CREATE TABLE applications (
 
     application_id SERIAL PRIMARY KEY,
@@ -39,7 +49,7 @@ CREATE TABLE applications (
 
 
 
--- 3. Monitoring Results Table
+-- 4. Monitoring Results Table
 CREATE TABLE monitoring_results (
 
     monitoring_id SERIAL PRIMARY KEY,
@@ -65,7 +75,7 @@ CREATE TABLE monitoring_results (
 
 
 
--- 4. Performance Metrics Table
+-- 5. Performance Metrics Table
 CREATE TABLE performance_metrics (
 
     metric_id SERIAL PRIMARY KEY,
@@ -93,7 +103,7 @@ CREATE TABLE performance_metrics (
 
 
 
--- 5. Application Logs Table
+-- 6. Application Logs Table
 CREATE TABLE application_logs (
 
     log_id SERIAL PRIMARY KEY,
@@ -115,7 +125,7 @@ CREATE TABLE application_logs (
 
 
 
--- 6. Alert Rules Table
+-- 7. Alert Rules Table
 CREATE TABLE alert_rules (
 
     rule_id SERIAL PRIMARY KEY,

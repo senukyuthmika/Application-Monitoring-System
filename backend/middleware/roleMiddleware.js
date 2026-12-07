@@ -13,15 +13,13 @@ const authorizeRole = (...allowedRoles)=>{
         }
 
 
-        if(!allowedRoles.includes(req.user.role)){
+        const userRole = String(req.user.role || "").toUpperCase();
+        const normalizedAllowedRoles = allowedRoles.map((r) => String(r).toUpperCase());
 
-
+        if(!normalizedAllowedRoles.includes(userRole)){
             return res.status(403).json({
-
                 message:"Access denied. Insufficient permissions"
-
             });
-
         }
 
 
