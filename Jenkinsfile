@@ -37,7 +37,7 @@ pipeline {
         BACKEND_IMAGE         = 'app-monitor-backend'
         FRONTEND_IMAGE        = 'app-monitor-frontend'
         DOCKER_CREDENTIALS_ID = 'docker-registry-creds'
-        COMPOSE_PROJECT_NAME  = 'app-monitoring-system'
+        COMPOSE_PROJECT_NAME  = 'application-monitoring-system'
     }
 
     stages {
