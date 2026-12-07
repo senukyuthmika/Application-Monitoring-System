@@ -166,7 +166,7 @@ pipeline {
             steps {
                 sh '''
                     set -e
-                    docker compose up -d --build --remove-orphans
+                    docker compose up -d --build --no-deps backend frontend
                 '''
             }
         }
