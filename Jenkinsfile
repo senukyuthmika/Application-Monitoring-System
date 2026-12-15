@@ -166,6 +166,8 @@ pipeline {
             steps {
                 sh '''
                     set -e
+                    # Starts dependencies on a fresh host; leaves them alone if already running.
+                    docker compose up -d postgres prometheus grafana
                     docker compose up -d --build --no-deps backend frontend
                 '''
             }

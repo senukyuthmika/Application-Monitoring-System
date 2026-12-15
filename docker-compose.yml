@@ -2,6 +2,7 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: app-monitor-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_DB: app_monitoring
       POSTGRES_USER: postgres
@@ -21,6 +22,7 @@ services:
     build:
       context: ./backend
     container_name: app-monitor-backend
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
@@ -38,6 +40,7 @@ services:
     build:
       context: ./frontend
     container_name: app-monitor-frontend
+    restart: unless-stopped
     depends_on:
       - backend
     ports:
@@ -46,6 +49,7 @@ services:
   prometheus:
     image: prom/prometheus:v2.55.1
     container_name: app-monitor-prometheus
+    restart: unless-stopped
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
@@ -54,6 +58,7 @@ services:
   grafana:
     image: grafana/grafana:11.3.0
     container_name: app-monitor-grafana
+    restart: unless-stopped
     depends_on:
       - prometheus
     ports:
